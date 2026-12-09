@@ -154,22 +154,18 @@ class DeviceUploadView(APIView):
         )
         new_serials = [s for s in serials if s not in existing]
 
-        # mac_address / scert_code are unique: skip rows that clash with the DB or earlier rows
+        # MAC addresses are unique: skip rows that clash with the DB or earlier rows.
         file_macs = [entries[s][0] for s in new_serials if entries[s][0]]
-        file_scerts = [entries[s][1] for s in new_serials if entries[s][1]]
         used_macs = set(ETMDevice.objects.filter(mac_address__in=file_macs).values_list('mac_address', flat=True))
-        used_scerts = set(ETMDevice.objects.filter(scert_code__in=file_scerts).values_list('scert_code', flat=True))
 
         to_create, conflicts = [], []
         for s in new_serials:
             mac, scert = entries[s]
-            if (mac and mac in used_macs) or (scert and scert in used_scerts):
+            if mac and mac in used_macs:
                 conflicts.append(s)
                 continue
             if mac:
                 used_macs.add(mac)
-            if scert:
-                used_scerts.add(scert)
             to_create.append(ETMDevice(
                 serial_number=s,
                 mac_address=mac,

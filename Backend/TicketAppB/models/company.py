@@ -400,7 +400,7 @@ class ETMDevice(models.Model):
 
     mac_address = models.CharField(max_length=100, null=True, blank=True, unique=True, db_index=True)
 
-    scert_code = models.CharField(max_length=10, null=True, unique=True)
+    scert_code = models.CharField(max_length=10, null=True)
     
     device_type   = models.CharField(
         max_length=20,
