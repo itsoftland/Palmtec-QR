@@ -975,7 +975,14 @@ export default function UserListing() {
                 type="text"
                 name="username"
                 value={formData.username}
-                onChange={handleInputChange}
+                onChange={(e) =>
+                  handleInputChange({
+                    target: {
+                      name: "username",
+                      value: e.target.value.replace(/\s/g, ""),
+                    },
+                  })
+                }
                 required
                 minLength={1}
                 maxLength={20}
